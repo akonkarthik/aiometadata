@@ -11,7 +11,7 @@ LABEL org.opencontainers.image.licenses="AGPL-3.0-or-later AND FSL-1.1-ALv2"
 RUN apk upgrade --no-cache && apk add --no-cache ca-certificates wget
 COPY package*.json package-lock.json* ./
 # npm only installs the dependencies; the server never runs it, so it leaves the image.
-RUN npm ci --omit=dev && \
+RUN npm ci --omit=dev
 COPY --from=builder /app/addon ./addon
 COPY --from=builder /app/dist ./dist
 COPY --from=builder /app/public ./public
